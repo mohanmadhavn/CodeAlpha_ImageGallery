@@ -1,0 +1,867 @@
+/* ==========================================
+   DESIGN SYSTEM & VARIABLES
+   ========================================== */
+:root {
+    --bg-main: #06070d;
+    --bg-surface: #10121e;
+    --bg-surface-hover: #16192b;
+    --border-color: #1e223b;
+    
+    --cricket-color: #00f0ff; /* Electric Cyan */
+    --cricket-glow: rgba(0, 240, 255, 0.4);
+    
+    --football-color: #39ff14; /* Neon Lime Green */
+    --football-glow: rgba(57, 255, 20, 0.4);
+
+    --kabaddi-color: #ff007f; /* Neon Hot Pink */
+    --kabaddi-glow: rgba(255, 0, 127, 0.4);
+
+    --f1-color: #ffcc00; /* Racing Yellow */
+    --f1-glow: rgba(255, 204, 0, 0.4);
+
+    --hockey-color: #a020f0; /* Neon Purple */
+    --hockey-glow: rgba(160, 32, 240, 0.4);
+
+    --basketball-color: #ff6600; /* Vibrant Basketball Orange */
+    --basketball-glow: rgba(255, 102, 0, 0.4);
+
+    --text-primary: #ffffff;
+    --text-secondary: #8c93b3;
+    --text-muted: #535975;
+    
+    --transition-smooth: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    --transition-bounce: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    
+    --font-heading: 'Outfit', sans-serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+/* ==========================================
+   RESET & BASE STYLES
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* Background Glowing Orbs */
+.bg-glow {
+    position: fixed;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    filter: blur(150px);
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.12;
+}
+
+.bg-glow-1 {
+    background: var(--cricket-color);
+    top: -200px;
+    right: -200px;
+}
+
+.bg-glow-2 {
+    background: var(--football-color);
+    bottom: -200px;
+    left: -200px;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-main);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 5px;
+    border: 2px solid var(--bg-main);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
+
+/* ==========================================
+   HEADER SECTION
+   ========================================== */
+.header {
+    padding: 4rem 2rem 2.5rem;
+    text-align: center;
+    position: relative;
+    z-index: 10;
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 0.8rem;
+}
+
+.logo-icon {
+    color: var(--cricket-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 0 8px var(--cricket-glow));
+    animation: pulseGlow 3s infinite alternate;
+}
+
+.logo-text {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: var(--text-primary);
+}
+
+.logo-text .highlight {
+    background: linear-gradient(135deg, var(--cricket-color), var(--football-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto 2.5rem;
+    font-weight: 300;
+}
+
+/* ==========================================
+   FILTER TABS
+   ========================================== */
+.filter-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+.filter-container {
+    display: flex;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    padding: 0.4rem;
+    border-radius: 100px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    gap: 0.3rem;
+}
+
+.filter-btn {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-secondary);
+    padding: 0.8rem 1.6rem;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    border-radius: 100px;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    transition: var(--transition-smooth);
+    position: relative;
+    user-select: none;
+}
+
+.filter-btn:hover {
+    color: var(--text-primary);
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+.filter-btn.active {
+    color: var(--bg-main);
+    background: var(--text-primary);
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+}
+
+/* Sport-specific active states */
+.filter-btn[data-filter="cricket"].active {
+    background: var(--cricket-color);
+    color: var(--bg-main);
+    box-shadow: 0 4px 20px var(--cricket-glow);
+}
+
+.filter-btn[data-filter="football"].active {
+    background: var(--football-color);
+    color: var(--bg-main);
+    box-shadow: 0 4px 20px var(--football-glow);
+}
+
+.filter-btn[data-filter="kabaddi"].active {
+    background: var(--kabaddi-color);
+    color: var(--bg-main);
+    box-shadow: 0 4px 20px var(--kabaddi-glow);
+}
+
+.filter-btn[data-filter="f1"].active {
+    background: var(--f1-color);
+    color: var(--bg-main);
+    box-shadow: 0 4px 20px var(--f1-glow);
+}
+
+.filter-btn[data-filter="hockey"].active {
+    background: var(--hockey-color);
+    color: var(--bg-main);
+    box-shadow: 0 4px 20px var(--hockey-glow);
+}
+
+.filter-btn[data-filter="basketball"].active {
+    background: var(--basketball-color);
+    color: var(--bg-main);
+    box-shadow: 0 4px 20px var(--basketball-glow);
+}
+
+.btn-badge {
+    background: rgba(0, 0, 0, 0.15);
+    padding: 0.1rem 0.5rem;
+    font-size: 0.75rem;
+    border-radius: 20px;
+    font-family: var(--font-body);
+    font-weight: 700;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.filter-btn.active .btn-badge {
+    background: rgba(0, 0, 0, 0.1);
+    border-color: rgba(0, 0, 0, 0.15);
+}
+
+/* ==========================================
+   GALLERY GRID & CARDS
+   ========================================== */
+.main-content {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 2rem 5rem;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+    transition: var(--transition-smooth);
+}
+
+/* Cards are themed like premium sports collection trading cards */
+.gallery-card {
+    border-radius: 20px;
+    overflow: hidden;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    transition: var(--transition-bounce), opacity 0.4s ease, transform 0.4s ease;
+    cursor: pointer;
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Filter animations classes */
+.gallery-card.hidden {
+    opacity: 0;
+    transform: scale(0.85);
+    pointer-events: none;
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    margin: 0;
+    border: none;
+    padding: 0;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.image-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4; /* Classic sports card aspect ratio */
+    overflow: hidden;
+    background: #0b0c14;
+}
+
+.image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition-bounce);
+}
+
+/* Glow Border hover indicators */
+.gallery-card[data-category="cricket"]::after,
+.gallery-card[data-category="football"]::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    border: 2px solid transparent;
+    pointer-events: none;
+    transition: var(--transition-smooth);
+    z-index: 5;
+}
+
+.gallery-card[data-category="cricket"]:hover::after {
+    border-color: var(--cricket-color);
+    box-shadow: inset 0 0 15px rgba(0, 240, 255, 0.2), 0 0 15px var(--cricket-glow);
+}
+
+.gallery-card[data-category="football"]:hover::after {
+    border-color: var(--football-color);
+    box-shadow: inset 0 0 15px rgba(57, 255, 20, 0.2), 0 0 15px var(--football-glow);
+}
+
+.gallery-card[data-category="kabaddi"]:hover::after {
+    border-color: var(--kabaddi-color);
+    box-shadow: inset 0 0 15px rgba(255, 0, 127, 0.2), 0 0 15px var(--kabaddi-glow);
+}
+
+.gallery-card[data-category="f1"]:hover::after {
+    border-color: var(--f1-color);
+    box-shadow: inset 0 0 15px rgba(255, 204, 0, 0.2), 0 0 15px var(--f1-glow);
+}
+
+.gallery-card[data-category="hockey"]:hover::after {
+    border-color: var(--hockey-color);
+    box-shadow: inset 0 0 15px rgba(160, 32, 240, 0.2), 0 0 15px var(--hockey-glow);
+}
+
+.gallery-card[data-category="basketball"]:hover::after {
+    border-color: var(--basketball-color);
+    box-shadow: inset 0 0 15px rgba(255, 102, 0, 0.2), 0 0 15px var(--basketball-glow);
+}
+
+/* Image zoom on hover */
+.gallery-card:hover .image-wrapper img {
+    transform: scale(1.08) translateY(-4px);
+}
+
+/* Card Hover overlay details */
+.card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, 
+        rgba(6, 7, 13, 0.95) 0%, 
+        rgba(6, 7, 13, 0.6) 60%, 
+        rgba(6, 7, 13, 0) 100%);
+    display: flex;
+    align-items: flex-end;
+    padding: 1.8rem;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: var(--transition-smooth);
+    z-index: 2;
+    backdrop-filter: blur(2px);
+}
+
+.gallery-card:hover .card-overlay {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.card-meta {
+    width: 100%;
+}
+
+.category-tag {
+    display: inline-block;
+    padding: 0.25rem 0.8rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 4px;
+    margin-bottom: 0.8rem;
+    font-family: var(--font-heading);
+}
+
+.cricket-tag {
+    background-color: rgba(0, 240, 255, 0.12);
+    color: var(--cricket-color);
+    border: 1px solid rgba(0, 240, 255, 0.25);
+}
+
+.football-tag {
+    background-color: rgba(57, 255, 20, 0.12);
+    color: var(--football-color);
+    border: 1px solid rgba(57, 255, 20, 0.25);
+}
+
+.kabaddi-tag {
+    background-color: rgba(255, 0, 127, 0.12);
+    color: var(--kabaddi-color);
+    border: 1px solid rgba(255, 0, 127, 0.25);
+}
+
+.f1-tag {
+    background-color: rgba(255, 204, 0, 0.12);
+    color: var(--f1-color);
+    border: 1px solid rgba(255, 204, 0, 0.25);
+}
+
+.hockey-tag {
+    background-color: rgba(160, 32, 240, 0.12);
+    color: var(--hockey-color);
+    border: 1px solid rgba(160, 32, 240, 0.25);
+}
+
+.basketball-tag {
+    background-color: rgba(255, 102, 0, 0.12);
+    color: var(--basketball-color);
+    border: 1px solid rgba(255, 102, 0, 0.25);
+}
+
+.card-title {
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    font-weight: 800;
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.5px;
+    color: var(--text-primary);
+}
+
+.card-desc {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 1.2rem;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.view-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: var(--text-primary);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    width: 100%;
+    justify-content: center;
+}
+
+.gallery-card[data-category="cricket"] .view-btn:hover {
+    background: var(--cricket-color);
+    border-color: var(--cricket-color);
+    color: var(--bg-main);
+    box-shadow: 0 4px 15px rgba(0, 240, 255, 0.3);
+}
+
+.gallery-card[data-category="football"] .view-btn:hover {
+    background: var(--football-color);
+    border-color: var(--football-color);
+    color: var(--bg-main);
+    box-shadow: 0 4px 15px rgba(57, 255, 20, 0.3);
+}
+
+.gallery-card[data-category="kabaddi"] .view-btn:hover {
+    background: var(--kabaddi-color);
+    border-color: var(--kabaddi-color);
+    color: var(--bg-main);
+    box-shadow: 0 4px 15px rgba(255, 0, 127, 0.3);
+}
+
+.gallery-card[data-category="f1"] .view-btn:hover {
+    background: var(--f1-color);
+    border-color: var(--f1-color);
+    color: var(--bg-main);
+    box-shadow: 0 4px 15px rgba(255, 204, 0, 0.3);
+}
+
+.gallery-card[data-category="hockey"] .view-btn:hover {
+    background: var(--hockey-color);
+    border-color: var(--hockey-color);
+    color: var(--bg-main);
+    box-shadow: 0 4px 15px rgba(160, 32, 240, 0.3);
+}
+
+.gallery-card[data-category="basketball"] .view-btn:hover {
+    background: var(--basketball-color);
+    border-color: var(--basketball-color);
+    color: var(--bg-main);
+    box-shadow: 0 4px 15px rgba(255, 102, 0, 0.3);
+}
+
+/* ==========================================
+   LIGHTBOX MODAL
+   ========================================== */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(4, 5, 9, 0.92);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+    backdrop-filter: blur(12px);
+    padding: 2rem;
+}
+
+.lightbox.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Lightbox Content Layout */
+.lightbox-content {
+    position: relative;
+    max-width: 1100px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+    transform: scale(0.92);
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.lightbox.active .lightbox-content {
+    transform: scale(1);
+}
+
+/* Image container */
+.lightbox-image-container {
+    background: #040509;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+}
+
+.lightbox-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: opacity 0.3s ease;
+}
+
+.lightbox-image-container img.changing {
+    opacity: 0.4;
+}
+
+/* Details container */
+.lightbox-details {
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    border-left: 1px solid var(--border-color);
+}
+
+.lightbox-details .category-tag {
+    align-self: flex-start;
+}
+
+#lightboxTitle {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+    line-height: 1.2;
+}
+
+#lightboxDesc {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 2.5rem;
+}
+
+.lightbox-counter {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 3rem;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+}
+
+.lightbox-counter span {
+    color: var(--text-primary);
+}
+
+/* Lightbox close button */
+.lightbox-close {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    z-index: 1010;
+}
+
+.lightbox-close:hover {
+    background: #ff3366;
+    color: white;
+    border-color: #ff3366;
+    transform: rotate(90deg);
+    box-shadow: 0 0 15px rgba(255, 51, 102, 0.4);
+}
+
+/* Lightbox nav buttons */
+.lightbox-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(16, 18, 30, 0.8);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition-bounce);
+    z-index: 1005;
+    backdrop-filter: blur(8px);
+}
+
+.nav-prev {
+    left: 2rem;
+}
+
+.nav-next {
+    right: 2rem;
+}
+
+.lightbox-nav:hover {
+    background: var(--text-primary);
+    color: var(--bg-main);
+    transform: translateY(-50%) scale(1.1);
+    box-shadow: 0 8px 25px rgba(255, 255, 255, 0.25);
+}
+
+/* Active navigation theme coloring based on current slide */
+.lightbox[data-active-category="cricket"] .lightbox-nav:hover {
+    background: var(--cricket-color);
+    color: var(--bg-main);
+    border-color: var(--cricket-color);
+    box-shadow: 0 8px 25px var(--cricket-glow);
+}
+
+.lightbox[data-active-category="football"] .lightbox-nav:hover {
+    background: var(--football-color);
+    color: var(--bg-main);
+    border-color: var(--football-color);
+    box-shadow: 0 8px 25px var(--football-glow);
+}
+
+.lightbox[data-active-category="kabaddi"] .lightbox-nav:hover {
+    background: var(--kabaddi-color);
+    color: var(--bg-main);
+    border-color: var(--kabaddi-color);
+    box-shadow: 0 8px 25px var(--kabaddi-glow);
+}
+
+.lightbox[data-active-category="f1"] .lightbox-nav:hover {
+    background: var(--f1-color);
+    color: var(--bg-main);
+    border-color: var(--f1-color);
+    box-shadow: 0 8px 25px var(--f1-glow);
+}
+
+.lightbox[data-active-category="hockey"] .lightbox-nav:hover {
+    background: var(--hockey-color);
+    color: var(--bg-main);
+    border-color: var(--hockey-color);
+    box-shadow: 0 8px 25px var(--hockey-glow);
+}
+
+.lightbox[data-active-category="basketball"] .lightbox-nav:hover {
+    background: var(--basketball-color);
+    color: var(--bg-main);
+    border-color: var(--basketball-color);
+    box-shadow: 0 8px 25px var(--basketball-glow);
+}
+
+/* ==========================================
+   ANIMATIONS
+   ========================================== */
+@keyframes pulseGlow {
+    0% {
+        filter: drop-shadow(0 0 4px var(--cricket-glow));
+    }
+    100% {
+        filter: drop-shadow(0 0 12px var(--cricket-glow)) drop-shadow(0 0 4px var(--football-glow));
+    }
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+   ========================================== */
+@media (max-width: 1024px) {
+    .lightbox-content {
+        max-width: 750px;
+        grid-template-columns: 1fr;
+    }
+    
+    .lightbox-image-container {
+        aspect-ratio: 16 / 10;
+    }
+    
+    .lightbox-details {
+        padding: 2rem;
+        border-left: none;
+        border-top: 1px solid var(--border-color);
+    }
+    
+    #lightboxTitle {
+        font-size: 1.8rem;
+    }
+    
+    #lightboxDesc {
+        margin-bottom: 2rem;
+    }
+    
+    .lightbox-counter {
+        bottom: 1.5rem;
+        left: 2rem;
+    }
+    
+    .nav-prev {
+        left: 1rem;
+    }
+    
+    .nav-next {
+        right: 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .header {
+        padding: 3rem 1.5rem 1.5rem;
+    }
+    
+    .logo-text {
+        font-size: 2rem;
+    }
+    
+    .subtitle {
+        font-size: 0.95rem;
+        margin-bottom: 2rem;
+    }
+    
+    .filter-btn {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.85rem;
+    }
+    
+    .main-content {
+        padding: 0 1.5rem 3rem;
+    }
+    
+    .gallery-grid {
+        gap: 1.5rem;
+    }
+
+    .lightbox {
+        padding: 1rem;
+    }
+
+    .lightbox-close {
+        top: 1.5rem;
+        right: 1.5rem;
+    }
+
+    .lightbox-nav {
+        width: 44px;
+        height: 44px;
+    }
+
+    .lightbox-content {
+        border-radius: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .filter-container {
+        border-radius: 15px;
+        flex-direction: column;
+        width: 100%;
+        padding: 0.5rem;
+    }
+    
+    .filter-btn {
+        width: 100%;
+        justify-content: center;
+        border-radius: 8px;
+    }
+    
+    .logo-text {
+        font-size: 1.8rem;
+    }
+
+    .lightbox-image-container {
+        aspect-ratio: 4 / 3;
+    }
+
+    #lightboxTitle {
+        font-size: 1.5rem;
+    }
+
+    #lightboxDesc {
+        font-size: 0.9rem;
+    }
+}

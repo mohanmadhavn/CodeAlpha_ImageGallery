@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A premium interactive sports image gallery featuring high-action moments from Cricket, Football, Kabaddi, F1, Hockey, and Basketball. Fully responsive.">
+    <title>Champions Arena | Sports Action Gallery</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Decorative Elements -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <span class="logo-icon">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon>
+                        <line x1="12" y1="22" x2="12" y2="15.5"></line>
+                        <polyline points="22 8.5 12 15.5 2 8.5"></polyline>
+                        <polyline points="2 15.5 12 8.5 22 15.5"></polyline>
+                        <line x1="12" y1="2" x2="12" y2="8.5"></line>
+                    </svg>
+                </span>
+                <h1 class="logo-text">CHAMPIONS<span class="highlight">ARENA</span></h1>
+            </div>
+            <p class="subtitle">Capturing the raw energy, precision, and passion of Cricket, Football, Kabaddi, F1, Hockey, & Basketball elites.</p>
+            
+            <!-- Category Filters -->
+            <div class="filter-wrapper">
+                <div class="filter-container" id="filterContainer">
+                    <button class="filter-btn active" data-filter="all">
+                        <span class="btn-text">All Sports</span>
+                        <span class="btn-badge">30</span>
+                    </button>
+                    <button class="filter-btn" data-filter="cricket">
+                        <span class="btn-icon">🏏</span>
+                        <span class="btn-text">Cricket</span>
+                        <span class="btn-badge">7</span>
+                    </button>
+                    <button class="filter-btn" data-filter="football">
+                        <span class="btn-icon">⚽</span>
+                        <span class="btn-text">Football</span>
+                        <span class="btn-badge">7</span>
+                    </button>
+                    <button class="filter-btn" data-filter="kabaddi">
+                        <span class="btn-icon">🤼</span>
+                        <span class="btn-text">Kabaddi</span>
+                        <span class="btn-badge">4</span>
+                    </button>
+                    <button class="filter-btn" data-filter="f1">
+                        <span class="btn-icon">🏎️</span>
+                        <span class="btn-text">F1</span>
+                        <span class="btn-badge">4</span>
+                    </button>
+                    <button class="filter-btn" data-filter="hockey">
+                        <span class="btn-icon">🏑</span>
+                        <span class="btn-text">Hockey</span>
+                        <span class="btn-badge">4</span>
+                    </button>
+                    <button class="filter-btn" data-filter="basketball">
+                        <span class="btn-icon">🏀</span>
+                        <span class="btn-text">Basketball</span>
+                        <span class="btn-badge">4</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="gallery-container">
+            <!-- Gallery Grid -->
+            <div class="gallery-grid" id="galleryGrid">
+                
+                <!-- ==================== CRICKET (7 Cards) ==================== -->
+                <!-- Card 1 -->
+                <div class="gallery-card" data-category="cricket" data-index="0">
+                    <div class="card-inner">
+                        <div class="image-wrapper">
+                            <img src="images/cricket_batting.png" alt="Cricket batsman playing a cover drive shot" loading="lazy">
+                            <div class="card-overlay">
+                                <div class="card-meta">
+                                    <span class="category-tag cricket-tag">Cricket</span>
+                                    <h3 class="card-title">The Perfect Cover Drive</h3>
+                                    <p class="card-desc">An elegant demonstration of timing and poise, sending the leather ball racing through the offside boundary.</p>
+                                    <button class="view-btn" aria-label="View fullscreen"><span>Expand Moment</span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="gallery-card" data-category="cricket" data-index="1">
+                    <div class="card-inner">
+                        <div class="image-wrapper">
+                            <img src="images/cricket_bowling.png" alt="Cricket fast bowler releasing the ball" loading="lazy">
+                            <div class="card-overlay">
+                                <div class="card-meta">
+                                    <span class="category-tag cricket-tag">Cricket</span>
+                                    <h3 class="card-title">Thunderbolt Delivery</h3>
+                                    <p class="card-desc">A fierce pace bowler releasing a seam-up delivery at 150km/h, targeting the top of the off-stump.</p>
+                                    <button class="view-btn" aria-label="View fullscreen"><span>Expand Moment</span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="gallery-card" data-category="cricket" data-index="2">
+                    <div class="card-inner">
+                        <div class="image-wrapper">
+                            <img src="images/cricket_ball.png" alt="Cricket ball resting on green grass pitch" loading="lazy">
+                            <div class="card-overlay">
+                                <div class="card-meta">
+                                    <span class="category-tag cricket-tag">Cricket</span>
+                                    <h3 class="card-title">The Red Cherry</h3>
+                                    <p class="card-desc">A classic red leather cricket ball resting on a dew-kissed grass pitch, waiting for the match to ignite.</p>
+                                    <button class="view-btn" aria-label="View fullscreen"><span>Expand Moment</span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="gallery-card" data-category="cricket" data-index="3">
+                    <div class="card-inner">
+                        <div class="image-wrapper">
+                            <img src="images/cricket_stadium.png" alt="Wideshot of cricket stadium under lights" loading="lazy">
+                            <div class="card-overlay">
+                                <div class="card-meta">
+                                    <span class="category-tag cricket-tag">Cricket</span>
+                                    <h3 class="card-title">Colosseum of Dreams</h3>
+                                    <p class="card-desc">A breathtaking aerial shot of a filled cricket stadium under glowing floodlights on an epic derby evening.</p>
+                                    <button class="view-btn" aria-label="View fullscreen"><span>Expand Moment</span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="gallery-card" data-category="cricket" data-index="4">
+                    <div class="card-inner">
+                        <div class="image-wrapper">
+                            <img src="images/cricket_batting.png" alt="Batsman hitting a pull shot" loading="lazy">
+                            <div class="card-overlay">
+                                <div class="card-meta">
+                                    <span class="category-tag cricket-tag">Cricket</span>
+                                    <h3 class="card-title">Power Pull Shot</h3>
+                                    <p class="card-desc">An explosive pull shot sending a short delivery sailing over the square-leg boundary rope for six.</p>
+                                    <button class="view-btn" aria-label="View fullscreen"><span>Expand Moment</span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="gallery-card" data-category="cricket" data-index="5">
+                    <div class="card-inner">
+                        <div class="image-wrapper">
+                            <img src="images/cricket_bowling.png" alt="Bowler celebrating a wicket" loading="lazy">
+                            <div class="card-overlay">
+                                <div class="card-meta">
+                                    <span class="category-tag cricket-tag">Cricket</span>
+                                    <h3 class="card-title">Stump Splitting Yorker</h3>
+                                    <p class="card-desc">A perfectly executed toe-crushing yorker that sneaks under the bat and shatters the middle stump.</p>
+                                    <button class="view-btn" aria-label="View fullscreen"><span>Expand Moment</span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 7 -->
+                <div class="gallery-card" data-category="cricket" data-index="6">
+                    <div class="card-inner">
+                        <div class="image-wrapper">
+                            <img src="images/cricket_stadium.png" alt="Wicket keeper catching the ball" loading="lazy">
+                            <div class="card-overlay">
+                                <div class="card-meta">
+                                    <span class="category-tag cricket-tag">Cricket</span>
+                                    <h3 class="card-title">Acrobatic Catch</h3>
+                                    <p class="card-desc">A spectacular diving catch by the slip fielder, snatching the ball centimeters above the grass.</p>
+                                    <button class="view-btn" aria-label="View fullscreen"><span>Expand Moment</span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== FOOTBALL (7 Cards) ==================== -->
+                <!-- Card 8 -->
+                <div class="gallery-card" data-category="football" data-index="7">
+                    <div class="card-inner">
+                        <div class="image-wrapper">
+                            <img src="images/soccer_kick.png" alt="Soccer player taking a powerful shot" loading="lazy">
+                            <div class="card-overlay">
+                                <div class="card-meta">
+                                    <span class="category-tag football-tag">Football</span>
+                                    <h3 class="card-title">Precision Strike</h3>
+                                    <p class="card-desc">An action-packed shot of a striker unleashing a powerful half-volley, curling the ball towards the top corner.</p>
+                                    <button class="view-btn" aria-label="View fullscreen"><span>Expand Moment</span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 9 -->
+                <div class="gallery-card" data-category="football" data-index="8">
+                    <div class="card-inner">
+                        <div class="image-wrapper">
+                            <img src="images/soccer_dribble.png" alt="Soccer player dribbling through opposition" loading="lazy">
+                            <div class="card-overlay">
+                                <div class="card-meta">
+                                    <span class="category-tag football-tag">Football</span>
+                                    <h3 class="card-title">Magic Feet</h3>
+                                    <p class="card-desc">A mesmerizing close-up of a playmaker executing a step-over, gliding past defenders with rapid agility.</p>
+                                    <button class="view-btn" aria-label="View fullscreen"><span>Expand Moment</span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 10 -->
+                <div class="gallery-card" data-category="football" data-index="9">
+                    <div class="card-inner">
+                        <div class="image-wrapper">
+                            <img src="images/soccer_gk.png" alt="Goalkeeper making a full stretch save" loading="lazy">
+                            <div class="card-overlay">
+                                <div class="card-meta">
+                                    <span class="category-tag football-tag">Football</span>
+                                    <h3 class="card-title">The Wall</h3>
+                                    <p class="card-desc">A spectacular display of reflexes as the goalkeeper flies horizontal to tip a goal-bound shot over the bar.</p>
+                                    <button class="view-btn" aria-label="View fullscreen"><span>Expand Moment</span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 11 -->
+                <div class="gallery-card" data-category="football" data-index="10">
+                    <div class="card-inner">
+                        <div class="image-wrapper">
+                            <img src="images/soccer_ball.png" alt="Soccer ball on the pitch line" loading="lazy">
+                            <div class="card-overlay">
+                                <div class="card-meta">
+                                    <span class="category-tag football-tag">Football</span>
+                                    <h3 class="card-title">The Match Ball</h3>
+                                    <p class="card-desc">An iconic close-up of a classic modern football resting on the turf line under bright evening stadium floodlights.</p>
+                                    <button class="view-btn" aria-label="View fullscreen"><span>Expand Moment</span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 12 -->
+                <div class="gallery-card" data-category="football" data-index="11">
+                    <div class="card-inner">
+                        <div class="image-wrapper">
+                            <img src="images/soccer_6.png" alt="Stadium background under lights" loading="lazy">
+                            <div class="card-overlay">
+                                <div class="card-meta">
+                                    <span class="category-tag football-tag">Football</span>
+                                    <h3 class="card-title">Under the Lights</h3>
+                                    <p class="card-desc">The green soccer pitch glowing under massive night stadium floodlights, moments before kickoff.</p>
+                                    <button class="view-btn" aria-label="View fullscreen"><span>Expand Moment</span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 13 -->
+                <div class="gallery-card" data-category="football" data-index="12">
+                    <div class="card-inner">
+                        <div class="image-wrapper">
+                            <img src="images/soccer_kick.png" alt="Bicycle kick goal attempt" loading="lazy">
+                            <div class="card-overlay">
+                                <div class="card-meta">
+                                    <span class="category-tag football-tag">Football</span>
+                                    <h3 class="card-title">Bicycle Kick</h3>
+                                    <p class="card-desc">A striker airborne and upside down, making perfect contact to launch a historic overhead kick.</p>
+                                    <button class="view-btn" aria-label="View fullscreen"><span>Expand Moment</span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 14 -->
+                <div class="gallery-card" data-category="football" data-index="13">
+                    <div class="card-inner">
+                        <div class="image-wrapper">
+                            <img src="images/soccer_dribble.png" alt="Counter attack sprint" loading="lazy">
+                            <div class="card-overlay">
+                                <div class="card-meta">
+                                    <span class="category-tag football-tag">Football</span>
+                                    <h3 class="card-title">Counter Attack Sprint</h3>
+                                    <p class="card-desc">A winger breaking away at full speed down the flank, leaving defenders chasing shadows in transition.</p>
+                                    <button class="view-btn" aria-label="View fullscreen"><span>Expand Moment</span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== KABADDI (4 Cards) ==================== -->
+                <!-- Card 15 -->
+                <div class="gallery-card" data-category="kabaddi" data-index="14">
+                    <div class="card-inner">
+                        <div class="image-wrapper">
+                            <img src="images/kabaddi.png" alt="Kabaddi players in a tackle situation" loading="lazy">
+                            <div class="card-overlay">
+                                <div class="card-meta">
+                                    <span class="category-tag kabaddi-tag">Kabaddi</span>
+                                    <h3 class="card-title">Ankle Hold Tackle</h3>
+                                    <p class="card-desc">Defenders launching a synchronized team tackle, locking the raider's ankle near the midline.</p>
+                                    <button class="view-btn" aria-label="View fullscreen"><span>Expand Moment</span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 16 -->
+                <div class="gallery-card" data-category="kabaddi" data-index="15">
+                    <div class="card-inner">
+                        <div class="image-wrapper">
+                            <img src="images/kabaddi_3.png" alt="Kabaddi raider lunging forward" loading="lazy">
+                            <div class="card-overlay">
+                                <div class="card-meta">
+                                    <span class="category-tag kabaddi-tag">Kabaddi</span>
+                                    <h3 class="card-title">Strategic Raid</h3>
+                                    <p class="card-desc">A swift and agile raider crossing the bonus line, looking for a hand touch while evading defenders.</p>
+                                    <button class="view-btn" aria-label="View fullscreen"><span>Expand Moment</span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 17 -->
+                <div class="gallery-card" data-category="kabaddi" data-index="16">
+                    <div class="card-inner">
+                        <div class="image-wrapper">
+                            <img src="images/kabaddi_4.png" alt="Chain tackle attempt" loading="lazy">
+                            <div class="card-overlay">
+                                <div class="card-meta">
+                                    <span class="category-tag kabaddi-tag">Kabaddi</span>
+                                    <h3 class="card-title">Defensive Chain Lock</h3>
+                                    <p class="card-desc">Two defenders holding hands and closing the gap to trap the raiding player in an unbreakable chain block.</p>
+                                    <button class="view-btn" aria-label="View fullscreen"><span>Expand Moment</span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 18 -->
+                <div class="gallery-card" data-category="kabaddi" data-index="17">
+                    <div class="card-inner">
+                        <div class="image-wrapper">
+                            <img src="images/kabaddi.png" alt="Raider escaping back to midline" loading="lazy">
+                            <div class="card-overlay">
+                                <div class="card-meta">
+                                    <span class="category-tag kabaddi-tag">Kabaddi</span>
+                                    <h3 class="card-title">Midline Escape</h3>
+                                    <p class="card-desc">With raw strength and determination, the raider drags defenders to touch the midline and secure points.</p>
+                                    <button class="view-btn" aria-label="View fullscreen"><span>Expand Moment</span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== F1 (4 Cards) ==================== -->
+                <!-- Card 19 -->
+                <div class="gallery-card" data-category="f1" data-index="18">
+                    <div class="card-inner">
+                        <div class="image-wrapper">
+                            <img src="images/f1.png" alt="Race car speeding down the main straight under lights" loading="lazy">
+                            <div class="card-overlay">
+                                <div class="card-meta">
+                                    <span class="category-tag f1-tag">F1</span>
+                                    <h3 class="card-title">Apex Speed</h3>
+                                    <p class="card-desc">A modern racing machine hitting 300km/h down the home stretch, tyres leaving heat traces on the asphalt.</p>
+                                    <button class="view-btn" aria-label="View fullscreen"><span>Expand Moment</span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 20 -->
+                <div class="gallery-card" data-category="f1" data-index="19">
+                    <div class="card-inner">
+                        <div class="image-wrapper">
+                            <img src="images/f1_2.png" alt="Race car negotiating a corner" loading="lazy">
+                            <div class="card-overlay">
+                                <div class="card-meta">
+                                    <span class="category-tag f1-tag">F1</span>
+                                    <h3 class="card-title">Hairpin Precision</h3>
+                                    <p class="card-desc">Centrifugal forces in action as the driver hits the curbs, clipping the apex of a technical corner.</p>
+                                    <button class="view-btn" aria-label="View fullscreen"><span>Expand Moment</span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 21 -->
+                <div class="gallery-card" data-category="f1" data-index="20">
+                    <div class="card-inner">
+                        <div class="image-wrapper">
+                            <img src="images/f1_3.png" alt="Formula car wheel spin and sparks" loading="lazy">
+                            <div class="card-overlay">
+                                <div class="card-meta">
+                                    <span class="category-tag f1-tag">F1</span>
+                                    <h3 class="card-title">Championship Spark</h3>
+                                    <p class="card-desc">Night race titanium skid plates scraping the ground, producing a beautiful trail of orange sparks.</p>
+                                    <button class="view-btn" aria-label="View fullscreen"><span>Expand Moment</span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 22 -->
+                <div class="gallery-card" data-category="f1" data-index="21">
+                    <div class="card-inner">
+                        <div class="image-wrapper">
+                            <img src="images/f1.png" alt="Pit stop action shot" loading="lazy">
+                            <div class="card-overlay">
+                                <div class="card-meta">
+                                    <span class="category-tag f1-tag">F1</span>
+                                    <h3 class="card-title">1.8-Second Pit Stop</h3>
+                                    <p class="card-desc">High stakes team coordination as twenty mechanics change all four tyres in less than two seconds.</p>
+                                    <button class="view-btn" aria-label="View fullscreen"><span>Expand Moment</span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== HOCKEY (4 Cards) ==================== -->
+                <!-- Card 23 -->
+                <div class="gallery-card" data-category="hockey" data-index="22">
+                    <div class="card-inner">
+                        <div class="image-wrapper">
+                            <img src="images/hockey.png" alt="Hockey player dribbling past defenders" loading="lazy">
+                            <div class="card-overlay">
+                                <div class="card-meta">
+                                    <span class="category-tag hockey-tag">Hockey</span>
+                                    <h3 class="card-title">Stick Control</h3>
+                                    <p class="card-desc">Mesmerizing wrist action as the midfielder executes a rapid stick-dribble to split the defensive line.</p>
+                                    <button class="view-btn" aria-label="View fullscreen"><span>Expand Moment</span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 24 -->
+                <div class="gallery-card" data-category="hockey" data-index="23">
+                    <div class="card-inner">
+                        <div class="image-wrapper">
+                            <img src="images/hockey_3.png" alt="Ice hockey puck and skates action" loading="lazy">
+                            <div class="card-overlay">
+                                <div class="card-meta">
+                                    <span class="category-tag hockey-tag">Hockey</span>
+                                    <h3 class="card-title">Ice Battle</h3>
+                                    <p class="card-desc">A physical clash at the boards as players battle for possession of the black rubber puck.</p>
+                                    <button class="view-btn" aria-label="View fullscreen"><span>Expand Moment</span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 25 -->
+                <div class="gallery-card" data-category="hockey" data-index="24">
+                    <div class="card-inner">
+                        <div class="image-wrapper">
+                            <img src="images/hockey.png" alt="Penalty corner drag flick shot" loading="lazy">
+                            <div class="card-overlay">
+                                <div class="card-meta">
+                                    <span class="category-tag hockey-tag">Hockey</span>
+                                    <h3 class="card-title">Drag Flick Rocket</h3>
+                                    <p class="card-desc">A specialist slinging the ball from a penalty corner, flicking it at 120km/h into the net roof.</p>
+                                    <button class="view-btn" aria-label="View fullscreen"><span>Expand Moment</span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 26 -->
+                <div class="gallery-card" data-category="hockey" data-index="25">
+                    <div class="card-inner">
+                        <div class="image-wrapper">
+                            <img src="images/hockey_3.png" alt="Hockey goalkeeper blocking a shot" loading="lazy">
+                            <div class="card-overlay">
+                                <div class="card-meta">
+                                    <span class="category-tag hockey-tag">Hockey</span>
+                                    <h3 class="card-title">Full Kit Deflection</h3>
+                                    <p class="card-desc">The heavily padded goalkeeper using their leg guards to deflect a low shot away from the goal line.</p>
+                                    <button class="view-btn" aria-label="View fullscreen"><span>Expand Moment</span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== BASKETBALL (4 Cards) ==================== -->
+                <!-- Card 27 -->
+                <div class="gallery-card" data-category="basketball" data-index="26">
+                    <div class="card-inner">
+                        <div class="image-wrapper">
+                            <img src="images/basketball.png" alt="Basketball player slamming the ball home" loading="lazy">
+                            <div class="card-overlay">
+                                <div class="card-meta">
+                                    <span class="category-tag basketball-tag">Basketball</span>
+                                    <h3 class="card-title">Rim Shaker</h3>
+                                    <p class="card-desc">A dramatic visual of a player rising above the defenders to execute a powerful two-handed slam dunk.</p>
+                                    <button class="view-btn" aria-label="View fullscreen"><span>Expand Moment</span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 28 -->
+                <div class="gallery-card" data-category="basketball" data-index="27">
+                    <div class="card-inner">
+                        <div class="image-wrapper">
+                            <img src="images/basketball_3.png" alt="Basketball hoop rim and net" loading="lazy">
+                            <div class="card-overlay">
+                                <div class="card-meta">
+                                    <span class="category-tag basketball-tag">Basketball</span>
+                                    <h3 class="card-title">Nothing But Net</h3>
+                                    <p class="card-desc">A close-up action shot of the basketball swishing through the net, captured in crisp, high-speed detail.</p>
+                                    <button class="view-btn" aria-label="View fullscreen"><span>Expand Moment</span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 29 -->
+                <div class="gallery-card" data-category="basketball" data-index="28">
+                    <div class="card-inner">
+                        <div class="image-wrapper">
+                            <img src="images/basketball_4.png" alt="Player taking a three point jump shot" loading="lazy">
+                            <div class="card-overlay">
+                                <div class="card-meta">
+                                    <span class="category-tag basketball-tag">Basketball</span>
+                                    <h3 class="card-title">Clutch Three Pointer</h3>
+                                    <p class="card-desc">A shooter jumping back, releasing a high arc shot as the buzzer sounds to win the game.</p>
+                                    <button class="view-btn" aria-label="View fullscreen"><span>Expand Moment</span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 30 -->
+                <div class="gallery-card" data-category="basketball" data-index="29">
+                    <div class="card-inner">
+                        <div class="image-wrapper">
+                            <img src="images/basketball.png" alt="Crossover dribble on court" loading="lazy">
+                            <div class="card-overlay">
+                                <div class="card-meta">
+                                    <span class="category-tag basketball-tag">Basketball</span>
+                                    <h3 class="card-title">Ankle Breaker Crossover</h3>
+                                    <p class="card-desc">A point guard changing direction with a low, lightning-fast dribble, off-balancing the defender.</p>
+                                    <button class="view-btn" aria-label="View fullscreen"><span>Expand Moment</span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Image details expanded">
+        <!-- Close Button -->
+        <button class="lightbox-close" id="lightboxClose" aria-label="Close details">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+
+        <!-- Navigation Buttons -->
+        <button class="lightbox-nav nav-prev" id="lightboxPrev" aria-label="Previous image">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+        </button>
+        
+        <button class="lightbox-nav nav-next" id="lightboxNext" aria-label="Next image">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+        </button>
+
+        <!-- Lightbox Content -->
+        <div class="lightbox-content">
+            <div class="lightbox-image-container">
+                <img src="" alt="" id="lightboxImg">
+            </div>
+            
+            <div class="lightbox-details">
+                <span class="category-tag" id="lightboxTag">Category</span>
+                <h2 id="lightboxTitle">Title</h2>
+                <p id="lightboxDesc">Description</p>
+                <div class="lightbox-counter"><span id="currentImgNum">1</span> of <span id="totalImgNum">30</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main JavaScript file -->
+    <script src="app.js"></script>
+</body>
+</html>
